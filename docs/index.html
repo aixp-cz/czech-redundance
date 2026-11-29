@@ -1,0 +1,1305 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="text-scale" content="scale">
+  <meta name="color-scheme" content="light dark">
+  <title>Kam se v české próze schovávají bity</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --paper: #e6ebef;
+      --ink: #1a2430;
+      --muted: #3e4c5a;
+      --brass: #5c4316;
+      --pencil: #9d2e28;
+      --card: #f4f7f8;
+      --line: #b7c3ce;
+      --c-utf: #1a2430;
+      --c-set: #7a5b22;
+      --c-morph: #9d2e28;
+      --c-huff: #1a4a3c;
+      --c-lz: #3e4c5a;
+      --c-raw: #1d4e89;
+      --c-o0: #1a4a3c;
+      --c-o1: #3d348b;
+      --c-lze: #1f5c5a;
+      --c-br: #8a3e24;
+      --c-xz: #1e4d6b;
+      --c-bz: #5a2a4a;
+      --c-ppm: #134e4a;
+      --focus: #1d4e89;
+      accent-color: #7a5b22;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --paper: #141b22;
+        --ink: #e7eef3;
+        --muted: #b7c3ce;
+        --brass: #d4b36a;
+        --pencil: #f0a39a;
+        --card: #1c2630;
+        --line: #3a4a58;
+        --c-utf: #e7eef3;
+        --c-set: #d4b36a;
+        --c-morph: #f0a39a;
+        --c-huff: #9dceba;
+        --c-lz: #b7c3ce;
+        --c-raw: #9ec0ea;
+        --c-o0: #9dceba;
+        --c-o1: #d2c4f5;
+        --c-lze: #7ecfc4;
+        --c-br: #f0b59a;
+        --c-xz: #a9cfe6;
+        --c-bz: #e7b3d0;
+        --c-ppm: #9ee0d6;
+        --focus: #9ec0ea;
+        accent-color: #d4b36a;
+      }
+    }
+
+    @media (forced-colors: active) {
+      :root {
+        --paper: Canvas;
+        --ink: CanvasText;
+        --muted: CanvasText;
+        --brass: CanvasText;
+        --pencil: LinkText;
+        --card: Canvas;
+        --line: CanvasText;
+        --c-utf: CanvasText;
+        --c-set: CanvasText;
+        --c-morph: CanvasText;
+        --c-huff: CanvasText;
+        --c-lz: CanvasText;
+        --c-raw: CanvasText;
+        --c-o0: CanvasText;
+        --c-o1: CanvasText;
+        --c-lze: CanvasText;
+        --c-br: CanvasText;
+        --c-xz: CanvasText;
+        --c-bz: CanvasText;
+        --c-ppm: CanvasText;
+        --focus: Highlight;
+      }
+
+      .hero,
+      .plate,
+      .table-scroll,
+      .chart-scroll,
+      .bitrow,
+      .callout,
+      details {
+        border: 1px solid CanvasText;
+      }
+
+      .tick,
+      .swatch {
+        forced-color-adjust: none;
+        background: CanvasText;
+      }
+
+      svg .bar-utf,
+      svg .bar-set,
+      svg .bar-morph,
+      svg .bar-huff,
+      svg .bar-lz,
+      svg .bar-file,
+      svg .bar-raw,
+      svg .bar-lze,
+      svg .bar-br,
+      svg .bar-xz,
+      svg .bar-bz,
+      svg .bar-ppm,
+      svg .cell.on,
+      svg .cell.save {
+        fill: CanvasText;
+      }
+
+      svg .bar-bound,
+      svg .bar-o2,
+      svg .cell {
+        fill: Canvas;
+        stroke: CanvasText;
+      }
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: Constantia, "Palatino Linotype", Palatino, "Iowan Old Style", Georgia, serif;
+      font-size: 1.125rem;
+      line-height: 1.55;
+      hyphens: manual;
+    }
+
+    a {
+      color: var(--brass);
+      text-underline-offset: 0.18em;
+    }
+
+    a:focus-visible,
+    .table-scroll:focus-visible,
+    .chart-scroll:focus-visible,
+    summary:focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 3px;
+    }
+
+    .skip {
+      position: absolute;
+      inset-inline-start: 0.5rem;
+      inset-block-start: 0.5rem;
+      transform: translateY(-150%);
+      background: var(--card);
+      color: var(--ink);
+      padding: 0.4rem 0.7rem;
+    }
+
+    .skip:focus { transform: none; }
+
+    .wrap {
+      width: min(100% - 2rem, 68rem);
+      margin-inline: auto;
+    }
+
+    header.mast {
+      padding-block: 2.2rem 1rem;
+    }
+
+    .kicker {
+      margin: 0 0 0.6rem;
+      color: var(--brass);
+      font-family: "Cascadia Mono", "Cascadia Code", Consolas, ui-monospace, monospace;
+      font-size: 0.95rem;
+    }
+
+    h1 {
+      margin: 0;
+      max-width: 18ch;
+      font-size: clamp(2rem, 1.35rem + 2.1vw, 3.5rem);
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      line-height: 1.08;
+    }
+
+    .lead {
+      max-width: 40rem;
+      margin: 1.2rem 0 0;
+      font-size: 1.28rem;
+      line-height: 1.45;
+    }
+
+    .lead strong {
+      font-weight: 600;
+      border-bottom: 2px solid var(--pencil);
+    }
+
+    nav[aria-label="Na stránce"] {
+      margin: 1.4rem 0 0;
+    }
+
+    nav ol {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem 1rem;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    nav a {
+      font-family: "Cascadia Mono", "Cascadia Code", Consolas, ui-monospace, monospace;
+      font-size: 0.92rem;
+      text-decoration: none;
+      border-bottom: 1px solid var(--line);
+    }
+
+    main { padding-bottom: 4rem; }
+
+    section {
+      margin-top: 3rem;
+    }
+
+    h2 {
+      margin: 0 0 0.8rem;
+      max-width: 24ch;
+      font-size: clamp(1.55rem, 1.2rem + 1vw, 2.1rem);
+      font-weight: 600;
+      letter-spacing: -0.015em;
+      line-height: 1.15;
+    }
+
+    h3 {
+      margin: 1.6rem 0 0.4rem;
+      font-size: 1.25rem;
+      font-weight: 600;
+    }
+
+    p, li { max-width: 42rem; }
+
+    .prose > p { text-wrap: pretty; }
+
+    code {
+      font-family: "Cascadia Mono", "Cascadia Code", Consolas, ui-monospace, monospace;
+      font-size: 0.92em;
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: 0.45rem 1fr;
+      gap: 0.85rem;
+      margin-top: 1.6rem;
+      padding: 0.75rem;
+      background: var(--card);
+      border: 1px solid var(--line);
+    }
+
+    .tick { background: var(--pencil); }
+
+    figure { margin: 1.2rem 0; }
+
+    img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    figcaption {
+      margin-top: 0.55rem;
+      max-width: 46rem;
+      color: var(--muted);
+      font-size: 0.98rem;
+    }
+
+    .pair {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.2rem;
+      align-items: start;
+    }
+
+    table.lengths {
+      --c2: "UTF-8";
+      --c3: "Abeceda";
+      --c4: "Morfologie";
+      --c5: "Huffman";
+      --c6: "LZ77";
+      --c7: "Raw deflate";
+    }
+
+    table.ari {
+      --c2: "Bigram se modelem";
+      --c3: "Raw deflate";
+    }
+
+    table.ladder {
+      min-width: 22rem;
+      --c2: "b/znak";
+      --c3: "Druh";
+    }
+
+    table.ladder td:last-child { text-align: start; }
+
+    table.strong {
+      min-width: 0;
+      --c2: "100";
+      --c3: "400";
+      --c4: "1 600";
+      --c5: "6 400";
+      --c6: "Kniha";
+    }
+
+    .split {
+      display: grid;
+      gap: 1.25rem;
+    }
+
+    @media (min-width: 52rem) {
+      .split.two { grid-template-columns: 1fr 1fr; }
+    }
+
+    details {
+      max-width: 42rem;
+      margin: 0.55rem 0;
+      border-block-end: 1px solid var(--line);
+    }
+
+    summary {
+      cursor: pointer;
+      font-weight: 600;
+      padding-block: 0.45rem;
+    }
+
+    details p:last-child { margin-bottom: 0.7rem; }
+
+    .table-scroll,
+    .chart-scroll {
+      overflow: auto;
+      max-inline-size: 100%;
+      container-type: inline-size;
+      margin: 1rem 0;
+      background: var(--card);
+      border: 1px solid var(--line);
+    }
+
+    table {
+      border-collapse: separate;
+      border-spacing: 0;
+      width: 100%;
+      min-width: 48rem;
+      font-variant-numeric: tabular-nums;
+      font-family: "Cascadia Mono", "Cascadia Code", Consolas, ui-monospace, monospace;
+      font-size: 0.92rem;
+    }
+
+    caption {
+      caption-side: top;
+      padding: 0.7rem 0.8rem 0.35rem;
+      text-align: start;
+      font-family: Constantia, "Palatino Linotype", Palatino, Georgia, serif;
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    th, td {
+      padding: 0.4rem 0.7rem;
+      text-align: end;
+      white-space: nowrap;
+      border-block-end: 1px solid var(--line);
+      background: var(--card);
+    }
+
+    th { font-weight: 600; }
+
+    thead th {
+      position: sticky;
+      inset-block-start: 0;
+      z-index: 1;
+      text-align: end;
+      border-block-end: 2px solid var(--brass);
+    }
+
+    tbody th {
+      position: sticky;
+      inset-inline-start: 0;
+      z-index: 1;
+      text-align: start;
+    }
+
+    td:first-child,
+    th:first-child { text-align: start; }
+
+    .note {
+      max-width: 42rem;
+      color: var(--muted);
+      font-size: 0.98rem;
+    }
+
+    .chart-scroll svg {
+      display: block;
+      width: 100%;
+      min-width: 44rem;
+      height: auto;
+    }
+
+    .chart-scroll p {
+      max-width: 42rem;
+      margin: 0.2rem 0.8rem 0.9rem;
+    }
+
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem 1rem;
+      margin: 0.4rem 0 0;
+      padding: 0;
+      list-style: none;
+      max-width: none;
+    }
+
+    .legend li {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      max-width: none;
+      font-size: 0.95rem;
+    }
+
+    .swatch {
+      width: 2.2rem;
+      height: 0;
+      border-block-start: 3px solid var(--ink);
+      flex: none;
+    }
+
+    .swatch.set { border-color: var(--c-set); }
+    .swatch.morph { border-color: var(--c-morph); border-block-start-style: dashed; }
+    .swatch.huff { border-color: var(--c-huff); border-block-start-style: dotted; }
+    .swatch.lz { border-color: var(--c-lz); border-block-start-style: dashed; }
+    .swatch.raw { border-color: var(--c-raw); border-block-start-width: 4px; }
+    .swatch.o0 { border-color: var(--c-o0); border-block-start-style: dotted; }
+    .swatch.o1 { border-color: var(--c-o1); border-block-start-style: dashed; }
+    .swatch.file { height: 0.7rem; border: 0; background: var(--c-raw); }
+    .swatch.bound {
+      height: 0.7rem;
+      border: 1px solid var(--ink);
+      background: repeating-linear-gradient(-45deg, var(--ink) 0 1px, transparent 1px 6px);
+    }
+
+    svg .axis { stroke: var(--line); stroke-width: 1; }
+    svg text { fill: currentColor; font-family: "Cascadia Mono", Consolas, ui-monospace, monospace; font-size: 13px; }
+    svg .s-utf { stroke: var(--c-utf); fill: none; stroke-width: 2.4; }
+    svg .s-set { stroke: var(--c-set); fill: none; stroke-width: 2.4; }
+    svg .s-morph { stroke: var(--c-morph); fill: none; stroke-width: 2; stroke-dasharray: 7 4; }
+    svg .s-huff { stroke: var(--c-huff); fill: none; stroke-width: 2; stroke-dasharray: 1.5 5; stroke-linecap: round; }
+    svg .s-lz { stroke: var(--c-lz); fill: none; stroke-width: 2; stroke-dasharray: 11 5; }
+    svg .s-raw { stroke: var(--c-raw); fill: none; stroke-width: 3; }
+    svg .s-o0 { stroke: var(--c-o0); fill: none; stroke-width: 2; stroke-dasharray: 1.5 6; stroke-linecap: round; }
+    svg .s-o1 { stroke: var(--c-o1); fill: none; stroke-width: 2.2; stroke-dasharray: 6 5; }
+    svg .bar-file { fill: var(--c-raw); }
+    svg .bar-utf { fill: var(--c-utf); }
+    svg .bar-set { fill: var(--c-set); }
+    svg .bar-morph { fill: var(--c-morph); }
+    svg .bar-huff { fill: var(--c-huff); }
+    svg .bar-lz { fill: var(--c-lz); }
+    svg .bar-raw { fill: var(--c-raw); }
+    svg .bar-lze { fill: var(--c-lze); }
+    svg .bar-br { fill: var(--c-br); }
+    svg .bar-xz { fill: var(--c-xz); }
+    svg .bar-bz { fill: var(--c-bz); }
+    svg .bar-ppm { fill: var(--c-ppm); }
+    svg .bar-bound { fill: url(#hatch); stroke: var(--ink); }
+    svg .bar-o2 { fill: url(#hatch-h); stroke: var(--brass); }
+    svg .cell { fill: var(--card); stroke: var(--ink); }
+    svg .cell.on { fill: var(--brass); }
+    svg .cell.save { fill: var(--pencil); }
+
+    .bitrow {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+      margin: 0.5rem 0 0.8rem;
+      max-width: 42rem;
+    }
+
+    .bitrow span {
+      min-width: 4.2rem;
+      padding: 0.35rem 0.45rem;
+      border: 1px solid var(--ink);
+      background: var(--card);
+      font-family: "Cascadia Mono", Consolas, ui-monospace, monospace;
+      font-size: 0.85rem;
+      text-align: center;
+    }
+
+    .bitrow span.mark {
+      background: var(--brass);
+      color: var(--paper);
+      border-color: var(--brass);
+    }
+
+    .bitrow span.save {
+      background: var(--pencil);
+      color: var(--paper);
+      border-color: var(--pencil);
+    }
+
+    @media (forced-colors: active) {
+      .bitrow span.mark,
+      .bitrow span.save {
+        forced-color-adjust: none;
+        background: Canvas;
+        color: CanvasText;
+        border-color: CanvasText;
+      }
+    }
+
+    .callout {
+      max-width: 42rem;
+      margin: 1rem 0;
+      padding: 0.8rem 1rem;
+      border-inline-start: 0.35rem solid var(--pencil);
+      background: var(--card);
+      border-block: 1px solid var(--line);
+      border-inline-end: 1px solid var(--line);
+    }
+
+    .callout p { margin: 0.3rem 0; }
+
+    footer {
+      padding: 1.5rem 0 3rem;
+      color: var(--muted);
+      border-block-start: 1px solid var(--line);
+    }
+
+    footer p { font-size: 0.98rem; }
+
+    @container (inline-size < 32rem) {
+      table.data {
+        min-width: 0;
+      }
+
+      table.data,
+      table.data thead,
+      table.data tbody,
+      table.data tr,
+      table.data th,
+      table.data td,
+      table.data caption {
+        display: block;
+      }
+
+      table.data thead { display: none; }
+
+      table.data tr {
+        margin: 0.6rem;
+        border: 1px solid var(--line);
+      }
+
+      table.data tbody th {
+        position: sticky;
+        inset-block-start: 0;
+        inset-inline-start: auto;
+        z-index: 2;
+        background: var(--paper);
+      }
+
+      table.data td,
+      table.data th {
+        text-align: start;
+        white-space: normal;
+      }
+
+      table.data td::before {
+        font-family: Constantia, "Palatino Linotype", Palatino, Georgia, serif;
+        font-weight: 600;
+      }
+
+      table.data td:nth-child(2)::before { content: var(--c2) ": "; }
+      table.data td:nth-child(3)::before { content: var(--c3) ": "; }
+      table.data td:nth-child(4)::before { content: var(--c4) ": "; }
+      table.data td:nth-child(5)::before { content: var(--c5) ": "; }
+      table.data td:nth-child(6)::before { content: var(--c6) ": "; }
+      table.data td:nth-child(7)::before { content: var(--c7) ": "; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#obsah">Přeskočit na text</a>
+  <header class="mast wrap">
+    <p class="kicker">Babička · kapitoly III–XVIII · 393&nbsp;335 znaků</p>
+    <h1>Kam se v české próze schovávají bity</h1>
+    <p class="lead">Holý text je v UTF-8 na <strong>8,96</strong> bitu na znak. Šestibitová abeceda z toho udělá <strong>6,09</strong>. Když dekodér už zná, jaké znaky po sobě v téhle češtině chodí, odhad klesne na <strong>3,88</strong>. Knihovní deflate soubor stlačí na <strong>3,71</strong>. Tvaroslovný token, jak byl v tomhle měření postaven, skončí na <strong>5,95</strong>. Druhý běh, se stejnými zmrazenými seznamy, doplnil dvě čísla: čistý řád 2 je mez <strong>4,01</strong> a tytéž tokeny malého LZ77, zapsané entropicky, jsou soubor <strong>5,10</strong>. Hotové kodéry na stejném textu jdou pod deflate: brotli na <strong>3,18</strong>, bzip2 na <strong>2,85</strong>, PPMd na <strong>2,61</strong>.</p>
+    <nav aria-label="Na stránce">
+      <ol>
+        <li><a href="#mereni">Měření</a></li>
+        <li><a href="#slovnicek">Slovníček</a></li>
+        <li><a href="#abeceda">Abeceda</a></li>
+        <li><a href="#bigram">Předchozí znak</a></li>
+        <li><a href="#laplace">Laplace</a></li>
+        <li><a href="#tvar">Tvarosloví</a></li>
+        <li><a href="#deflate">Deflate</a></li>
+        <li><a href="#krivky">Křivky</a></li>
+        <li><a href="#soubor">Model ve zprávě</a></li>
+        <li><a href="#plyne">Co z toho plyne</a></li>
+        <li><a href="#cizi">Jiné kodéry</a></li>
+      </ol>
+    </nav>
+  </header>
+
+  <main id="obsah" class="wrap">
+    <figure class="hero">
+      <div class="tick" aria-hidden="true"></div>
+      <div>
+        <img src="img/hero-ruler.jpg" width="1280" height="720" alt="Otevřená kniha na chladném stole, přes stránku mosazné pravítko a vedle červená tužka. Písmo v knize je rozmazané." fetchpriority="high">
+        <figcaption>Ilustrace k tématu, ne stránka z <cite>Babičky</cite> a ne záznam měření. Rysky na pravítku nejsou stupnice. Všechna čísla na téhle stránce jsou z kodérů, které text složily zpátky.</figcaption>
+      </div>
+    </figure>
+
+    <section id="mereni" class="prose">
+      <h2>Co se měřilo</h2>
+      <p>Otázka byla, kde v krátké české próze leží ta úspora, kterou UTF-8 nechává ležet. Jestli ji dá menší abeceda, nestejné počty písmen, znalost předchozího znaku, tvarosloví, nebo až dlouhé shody, které hledá obecný kompresor.</p>
+      <p>Text je <cite>Babička</cite> Boženy Němcové ve znění z HTML Městské knihovny v Praze (vydání 2012 podle SNKLHU 1955). Knihovna u textu píše, že není vázán autorskými právy. Grafická úprava knihy uložená není. Trénink jsou Úvod a kapitoly I a II, dohromady 27&nbsp;008 znaků. Test jsou kapitoly III až XVIII, 393&nbsp;335 znaků. Seznamy slov a koncovek vznikly dřív, než se délky souborů spočítaly, a po výsledcích se neměnily.</p>
+      <p>Každý kodér, který níže vystupuje jako soubor, musel text složit zpátky. Když roundtrip selže, skript číslo nezapíše. Řád 0, řád 1 a v závěru i řád 2 jsou dolní odhad pro aritmetický kodér se zmrazeným modelem, ne délka souboru. V grafech 1 a 2 jsou čárkovaně a tečkovaně. Ve sloupcích jsou šrafované a v popisku mají slovo mez.</p>
+      <p><strong>b/znak</strong> je počet bitů souboru dělený počtem znaků textu. Sto znaků v souboru o 80 bajtech je 6,40&nbsp;b/znak. Mezera i konec řádku jsou jeden znak. Slova se nedělí.</p>
+    </section>
+
+    <section id="slovnicek" class="prose">
+      <h2>Slovníček</h2>
+      <p>Dál se počítá s tím, že LZ77 a Huffman jsou známé. LZ77 nahradí už viděný úsek dvojicí vzdálenost a délka. Huffman dává častému symbolu krátký kód a drží se celých bitů. Tři pojmy, bez kterých by tabulky nedávaly smysl, jsou rozepsané tady. V textu se pak berou jako dané.</p>
+
+      <details>
+        <summary>Deflate</summary>
+        <p>Deflate je formát za gzipem a za knihovnou zlib. Dělá totéž co LZ77: hledá opakovaný úsek a zapíše odkaz. Okno má 32&nbsp;KiB, tedy mnohem víc než 255 znaků u vlastního kodéru v tomhle měření. Rozdíl, na kterém záleží stejně jako na okně, je obal tokenu. Literál, vzdálenost a délka se neukládají po bajtech. Složí se do bloků a blok se zakóduje Huffmanem, takže častá krátká shoda může stát pár bitů.</p>
+        <p>Raw deflate je samotný proud. Zlib k němu přidává šest bajtů obalu. Na celé mřížce je soubor zlib proto právě o 6&nbsp;B delší než raw. V tabulkách je raw.</p>
+      </details>
+
+      <details>
+        <summary>Bigram, tady řád 1</summary>
+        <p>Bigram v tomhle měření není dvojice písmen v bajtech UTF-8. Je to otázka: když znám předchozí symbol z abecedy 64 znaků, kolik bitů stojí ten další. Huffman, který znáte z jednoho stromu na celé zprávě, dává „a“ krátký kód pořád stejně, ať před ním byla mezera, nebo „b“. Řád 1 má pro každý předchozí symbol vlastní řadu pravděpodobností.</p>
+        <p>Na tréninku je takových nenulových dvojic 918. Nejvyšší počet je 628. Kodér, který tuhle řadu má, utratí na pravděpodobného následníka méně bitů než na vzácného. Naměřená cena celé knihy při zmrazeném modelu je 3,88&nbsp;b/znak. To je mez, ne délka souboru.</p>
+      </details>
+
+      <details>
+        <summary>Laplaceův model</summary>
+        <p>Podíl „kolikrát jsem dvojici viděl“ má díru. Dvojice, která v tréninku nebyla, má pravděpodobnost nula a aritmetický kodér ji pak neumí zapsat, i kdyby v testu přišla. Laplaceovo vyhlazení přičte jedničku ke každému z 64 možných následníků. Neviděná dvojice dostane malou kladnou pravděpodobnost, viděná si většinu hmoty nechá.</p>
+        <p>Model se spočítal na Úvodu a kapitolách I–II a na testu se nehýbal. V souboru s range kodérem veze zpráva surové počty. Jedničku přičítá dekodér. První kontext, tedy „co bylo před prvním znakem“, je mezera.</p>
+      </details>
+
+      <details>
+        <summary>Mez a soubor</summary>
+        <p>Křížová entropie říká, kolik bitů na znak by aritmetický kodér utratil s tímto modelem, kdyby se model do zprávy nepočítal. Není to délka, kterou jde rozbalit. Range kodér je způsob, jak takovou zlomkovou cenu opravdu zapsat: drží interval a na konec uloží číslo, které v intervalu leží. Symbol s pravděpodobností jedna ku čtyřem zuží interval na čtvrtinu a stojí kolem dvou bitů, i když se to u každého symbolu neprojeví jako přesně dva bity ve výstupu.</p>
+      </details>
+    </section>
+
+    <section id="abeceda" class="prose">
+      <h2>První úspora je abeceda</h2>
+      <p>UTF-8 dává obyčejnému latinskému písmenu jeden bajt a většině českých písmen s háčkem nebo čárkou dva. Slovo „kůň“ je pět bajtů, čtyřicet bitů: <code>k</code> je <code>6b</code>, <code>ů</code> je <code>c5 af</code>, <code>ň</code> je <code>c5 88</code>.</p>
+      <div class="bitrow" aria-label="UTF-8 pro slovo kůň, pět bajtů">
+        <span>k · 1 B</span>
+        <span class="mark">ů · 2 B</span>
+        <span class="mark">ň · 2 B</span>
+      </div>
+      <p>Znakový kód v měření má 64 symbolů a každý stojí šest bitů. Jsou v něm písmena bez q, w a x, česká diakritika, mezera, konec řádku, interpunkce, číslice a tři služební značky: SHIFT, ESC a MORPH. „kůň“ jsou tři symboly, osmnáct bitů.</p>
+      <div class="bitrow" aria-label="Šestibitová abeceda pro slovo kůň, tři symboly">
+        <span>k · 6 b</span>
+        <span>ů · 6 b</span>
+        <span>ň · 6 b</span>
+      </div>
+      <p>Na celé knize je UTF-8 440&nbsp;557&nbsp;B, tedy 8,96&nbsp;b/znak a 1,12 bajtu na znak. Abeceda je 299&nbsp;637&nbsp;B, tedy 6,09&nbsp;b/znak. SHIFT a ESC skoro nic nestojí: mimo abecedu padlo na knize 1&nbsp;072 bitů surových kódů za ESC, kolem 0,003&nbsp;b/znak. Čtyři bajty délky bitového proudu, které soubor veze na začátku, jsou na knize také zanedbatelné. Na stu znacích už vidět jsou. Tam má abeceda 80&nbsp;B, z toho 4&nbsp;B je délka, a vychází 6,40&nbsp;b/znak.</p>
+
+      <div class="split two">
+        <figure>
+          <img src="img/type-sorts.jpg" width="1248" height="832" alt="Devět prázdných kovových liteřin seřazených od nejužší po nejširší a červená tužka. Na liteřinách nejsou písmena." loading="lazy">
+          <figcaption>Druhá ilustrace. Prázdné liteřiny různé šířky jsou metafora nestejně častých znaků. Podíly vedle jsou spočítané z tréninku, na liteřinách žádná písmena nejsou.</figcaption>
+        </figure>
+        <figure>
+          <figcaption id="cap-pismena">Dvanáct nejčastějších písmen v tréninku. Jen písmena, 21&nbsp;296 výskytů, zaokrouhleno na desetinu procenta. Není to model 64 symbolů.</figcaption>
+          <div class="chart-scroll" tabindex="0" role="region" aria-labelledby="cap-pismena">
+            <svg viewBox="0 0 560 340" aria-hidden="true">
+              <title>Podíly písmen</title>
+              <g font-size="14">
+                <text x="0" y="22">a</text><rect class="bar-set" x="28" y="8" width="392" height="16"></rect><text x="426" y="21">9,3</text>
+                <text x="0" y="48">e</text><rect class="bar-set" x="28" y="34" width="311" height="16"></rect><text x="345" y="47">7,4</text>
+                <text x="0" y="74">o</text><rect class="bar-set" x="28" y="60" width="306" height="16"></rect><text x="340" y="73">7,3</text>
+                <text x="0" y="100">l</text><rect class="bar-set" x="28" y="86" width="240" height="16"></rect><text x="274" y="99">5,7</text>
+                <text x="0" y="126">n</text><rect class="bar-set" x="28" y="112" width="223" height="16"></rect><text x="257" y="125">5,3</text>
+                <text x="0" y="152">k</text><rect class="bar-set" x="28" y="138" width="207" height="16"></rect><text x="241" y="151">4,9</text>
+                <text x="0" y="178">t</text><rect class="bar-set" x="28" y="164" width="197" height="16"></rect><text x="231" y="177">4,7</text>
+                <text x="0" y="204">i</text><rect class="bar-set" x="28" y="190" width="182" height="16"></rect><text x="216" y="203">4,3</text>
+                <text x="0" y="230">s</text><rect class="bar-set" x="28" y="216" width="173" height="16"></rect><text x="207" y="229">4,1</text>
+                <text x="0" y="256">d</text><rect class="bar-set" x="28" y="242" width="169" height="16"></rect><text x="203" y="255">4,0</text>
+                <text x="0" y="282">v</text><rect class="bar-set" x="28" y="268" width="161" height="16"></rect><text x="195" y="281">3,8</text>
+                <text x="0" y="308">b</text><rect class="bar-set" x="28" y="294" width="137" height="16"></rect><text x="171" y="307">3,3</text>
+              </g>
+            </svg>
+            <p>Osa je 0 až 10 procent písmen. Těchto dvanáct písmen dohromady pokrývá asi 64 procent písmen tréninku. „ň“ je v něm sedmkrát, 0,033 procenta. Plošný šestibitový kód přesto účtuje „a“ i „ň“ stejně.</p>
+          </div>
+        </figure>
+      </div>
+
+      <p>Kdyby kodér směl dávat častému symbolu kratší kód a model by znal jen počty, bez ohledu na souseda, je na knize dolní mez 4,88&nbsp;b/znak. Uvnitř abecedy tedy leží ještě asi 1,2 bitu na znak. Huffman v měření tohle dělá nad bajty UTF-8, ne nad 64 symboly, a hlavičku stromu veze v souboru. Na knize má 278&nbsp;726&nbsp;B, tedy 5,67&nbsp;b/znak. Na stu znacích má 314&nbsp;B, protože samotná hlavička stojí 240&nbsp;B (78 symbolů včetně únikového). Náklad pod ní by už tam byl kolem 5,9&nbsp;b/znak. Frekvence existují hned. Do krátké zprávy se strom nevejde.</p>
+    </section>
+
+    <section id="bigram" class="prose">
+      <h2>Co udělá předchozí znak</h2>
+      <p>Jedna tabulka četností pořád kóduje „a“ jako „a“, ať stojí za čímkoli. V próze to tak není. Po „b“ a po mezeře vypadají následující písmena jinak. Čísla jsou z tréninku, jen z písmen, která jdou hned za daným znakem. Slouží jako názor. Model, který se pak měřil, losuje ze 64 symbolů, ne jen z písmen.</p>
+
+      <div class="split two">
+        <figure>
+          <figcaption id="cap-po-b">Písmena hned po „b“. Trénink, 679 písmenných následníků. Podíl v procentech.</figcaption>
+          <div class="chart-scroll" tabindex="0" role="region" aria-labelledby="cap-po-b">
+            <svg viewBox="0 0 520 240" aria-hidden="true">
+              <g font-size="14">
+                <text x="0" y="24">a</text><rect class="bar-morph" x="32" y="10" width="318" height="16"></rect><text x="356" y="23">26,5</text>
+                <text x="0" y="50">i</text><rect class="bar-morph" x="32" y="36" width="250" height="16"></rect><text x="288" y="49">20,8</text>
+                <text x="0" y="76">y</text><rect class="bar-morph" x="32" y="62" width="235" height="16"></rect><text x="273" y="75">19,6</text>
+                <text x="0" y="102">o</text><rect class="bar-morph" x="32" y="88" width="65" height="16"></rect><text x="103" y="101">5,4</text>
+                <text x="0" y="128">r</text><rect class="bar-morph" x="32" y="114" width="52" height="16"></rect><text x="90" y="127">4,3</text>
+                <text x="0" y="154">u</text><rect class="bar-morph" x="32" y="140" width="49" height="16"></rect><text x="87" y="153">4,1</text>
+                <text x="0" y="180">e</text><rect class="bar-morph" x="32" y="166" width="46" height="16"></rect><text x="84" y="179">3,8</text>
+                <text x="0" y="206">ě</text><rect class="bar-morph" x="32" y="192" width="37" height="16"></rect><text x="75" y="205">3,1</text>
+              </g>
+            </svg>
+            <p>a, i a y dohromady dělají 67 procent písmen po „b“. Kdyby se losovalo jen z písmen a „a“ mělo podíl 26,5 procenta, ideální kód by stál 1,9 bitu. Plochý kód pořád účtuje šest.</p>
+          </div>
+        </figure>
+        <figure>
+          <figcaption id="cap-po-meze">Písmena hned po mezeře. Trénink, 4&nbsp;129 písmenných následníků. Podíl v procentech.</figcaption>
+          <div class="chart-scroll" tabindex="0" role="region" aria-labelledby="cap-po-meze">
+            <svg viewBox="0 0 520 240" aria-hidden="true">
+              <g font-size="14">
+                <text x="0" y="24">s</text><rect class="bar-set" x="32" y="10" width="333" height="16"></rect><text x="371" y="23">11,1</text>
+                <text x="0" y="50">p</text><rect class="bar-set" x="32" y="36" width="279" height="16"></rect><text x="317" y="49">9,3</text>
+                <text x="0" y="76">n</text><rect class="bar-set" x="32" y="62" width="255" height="16"></rect><text x="293" y="75">8,5</text>
+                <text x="0" y="102">v</text><rect class="bar-set" x="32" y="88" width="228" height="16"></rect><text x="266" y="101">7,6</text>
+                <text x="0" y="128">b</text><rect class="bar-set" x="32" y="114" width="213" height="16"></rect><text x="251" y="127">7,1</text>
+                <text x="0" y="154">j</text><rect class="bar-set" x="32" y="140" width="204" height="16"></rect><text x="242" y="153">6,8</text>
+                <text x="0" y="180">a</text><rect class="bar-set" x="32" y="166" width="189" height="16"></rect><text x="227" y="179">6,3</text>
+                <text x="0" y="206">t</text><rect class="bar-set" x="32" y="192" width="186" height="16"></rect><text x="224" y="205">6,2</text>
+              </g>
+            </svg>
+            <p>Po mezeře je rozdělení ploché. Nejčastější písmeno, „s“, má 11 procent. Kodér, který má jedinou tabulku na celý text, tenhle rozdíl mezi „po b“ a „po mezeře“ neumí použít.</p>
+          </div>
+        </figure>
+      </div>
+
+      <p>Přesně tohle umí řád 1. Pro každý z 64 předchozích symbolů má vlastní rozložení dalšího symbolu. Na testu, s modelem zmrazeným na tréninku a s Laplaceovou jedničkou, se od 400 znaků výš drží mezi 3,83 a 3,94&nbsp;b/znak. Na knize je 3,88. Proti ploché abecedě je to úspora asi 2,2 bitu na znak. Z toho zhruba 1,2 bitu dá už samotná nerovnost četností (řád 0, 4,88) a další bit dá soused.</p>
+      <p>Na 400 znacích je tahle mez 3,88&nbsp;b/znak, zatímco raw deflate je ještě na 6,52. Deflate se pod volnou mez dostane až mezi 60 a 70 tisíci znaky. Na 60&nbsp;000 je raw 3,879 a mez 3,855. Na 70&nbsp;000 je raw 3,845 a mez 3,857. Na celé knize vede deflate o 0,17&nbsp;b/znak: 3,71 proti 3,88.</p>
+    </section>
+
+    <section id="laplace" class="prose">
+      <h2>Laplaceovo vyhlazení, na malém schématu</h2>
+      <p>Schéma má čtyři možné následníky a vymyšlené počty. Není to řádek z knihy. Vlevo je, co model viděl. Vpravo je totéž po přičtení jedničky ke každé možnosti. Neviděný symbol přestane mít nulu. Viděný symbol pořád nese většinu.</p>
+      <figure>
+        <figcaption id="cap-laplace">Schéma add-1. Čtyři symboly, počty 5, 1, 0 a 0. Po přičtení jedničky je součet 10. Ideální ceny jsou −log₂ podílu.</figcaption>
+        <div class="chart-scroll" tabindex="0" role="region" aria-labelledby="cap-laplace">
+          <svg viewBox="0 0 640 168" aria-hidden="true">
+            <g font-size="14">
+              <text x="8" y="22">viděno</text>
+              <rect class="cell on" x="8" y="36" width="70" height="28"></rect>
+              <rect class="cell on" x="82" y="36" width="70" height="28"></rect>
+              <rect class="cell" x="156" y="36" width="70" height="28"></rect>
+              <rect class="cell" x="230" y="36" width="70" height="28"></rect>
+              <text x="30" y="55">5</text>
+              <text x="108" y="55">1</text>
+              <text x="182" y="55">0</text>
+              <text x="256" y="55">0</text>
+              <text x="340" y="22">po +1, součet 10</text>
+              <rect class="cell on" x="340" y="36" width="70" height="28"></rect>
+              <rect class="cell on" x="414" y="36" width="70" height="28"></rect>
+              <rect class="cell" x="488" y="36" width="70" height="28"></rect>
+              <rect class="cell" x="562" y="36" width="70" height="28"></rect>
+              <text x="362" y="55">6</text>
+              <text x="440" y="55">2</text>
+              <text x="514" y="55">1</text>
+              <text x="588" y="55">1</text>
+              <text x="8" y="110">před vyhlazením 5/6 → 0,26 b</text>
+              <text x="8" y="136">neviděný symbol zapsat nejde</text>
+              <text x="340" y="110">po vyhlazení 6/10 → 0,74 b</text>
+              <text x="340" y="136">neviděný 1/10 → 3,3 b</text>
+            </g>
+          </svg>
+          <p>Bez jedničky by poslední dva symboly nešly zapsat vůbec. S jedničkou stojí každý 3,3 bitu. Nejčastější symbol zdražil z 0,26 bitu (podíl 5/6) na 0,74 bitu (podíl 6/10). Vyhlazení si tedy bere daň na častých událostech a platí jí za možnost zapsat řídké.</p>
+        </div>
+      </figure>
+      <p>Skutečný model má následníků 64, ne čtyři. Jednička se přičítá ke všem. Na tréninku je nenulových dvojic 918 a nejvyšší počet jedné dvojice je 628. U takového počtu jednička na časté dvojici skoro nic nezmění a u neviděné drží pravděpodobnost 1 děleno (součet v řádku plus 64). Přesná cena celého testu s tímhle pravidlem je ta mez 3,88&nbsp;b/znak, včetně 16 bitů za každý ESC.</p>
+    </section>
+
+    <section id="tvar" class="prose">
+      <h2>Proč tvarosloví vrátí málo</h2>
+      <p>Morfologický kodér je tatáž šestibitová abeceda. Slovo smí nahradit tokenem jen tehdy, když je token přísně kratší než hláskování. Shoda délky se hláskuje. Token má dvě podoby.</p>
+      <p>Gramatické slovo: značka MORPH, bit druhu, šestibitový index do seznamu 63 slov a bit velkého písmena. Dohromady 14 bitů. Seznam měl v rozpočtu 64 položek, zapsaný jich je 63, jedna pozice indexu zůstala prázdná a po měření se nedoplňovala.</p>
+      <p>Koncovka: stejná značka, bit druhu, čtyři bity indexu koncovky, čtyři bity délky kmene, bit velkého písmena a pak kmen po šesti bitech. Hlavička bez kmene stojí 16 bitů. Hláskování kmene i koncovky by stálo šest bitů za každý symbol. Úspora je tedy šestkrát délka koncovky, minus 16. Koncovka o dvou písmenech prodělá 4 bity. O třech vydělá 2 bity. O čtyřech 8 bitů.</p>
+      <div class="bitrow" aria-label="Třípísmenná koncovka: osmnáct bitů hláskování proti šestnácti bitům hlavičky">
+        <span>6 b</span>
+        <span>6 b</span>
+        <span>6 b</span>
+        <span class="save">zbývají 2 b</span>
+      </div>
+      <p>Na testu token nahradil 6&nbsp;357 gramatických slov a ušetřil 52&nbsp;458 bitů, v průměru 8,3 bitu na zásah. Koncovek bylo 1&nbsp;361 a ušetřily 4&nbsp;474 bitů, v průměru 3,3 bitu. Součet bitů sedí na rozdíl souborů 7&nbsp;117&nbsp;B, až na zarovnání na bajt. Z úspory je 92 procent gramatická slova. Celý morfologický soubor má 292&nbsp;520&nbsp;B, o 2,38 procenta méně než abeceda sama.</p>
+      <p>Jedna koncovka v seznamu je „aní“ bez čárky a po datech se neopravovala. Strop, kdyby všech 22&nbsp;925 slov od šesti písmen ušetřilo 8 bitů, je pořád kolem 7,6 procenta abecedního souboru. Naměřená dvě procenta z překlepu nevznikla. Token, jak je postavený, má hlavičku skoro tak drahou jako tři písmena, a próza tolik dlouhých pravidelných koncovek nenabízí.</p>
+    </section>
+
+    <section id="deflate" class="prose">
+      <h2>Deflate je LZ77, jehož tokeny kóduje Huffman</h2>
+      <p>Vlastní LZ77 v měření má okno 255 a shodu délky 3 až 258. Vzdálenost je jeden bajt, délka minus tři je druhý bajt, a před skupinou až osmi tokenů stojí vlajkový bajt. Shoda délky 3 tedy stojí dva bajty plus bit ve vlajce, kolem 17 bitů. Tři symboly abecedy stojí 18 bitů. Krátká shoda skoro nic nevrátí, často prodělá. Na knize má tenhle kodér 390&nbsp;777&nbsp;B, 7,95&nbsp;b/znak. Proti UTF-8 ušetří asi 11 procent. Proti deflate je pořád dvojnásobný.</p>
+      <figure>
+        <figcaption id="cap-tok">Schéma obalu stejné shody. Čísla vlevo jsou formát vlastního kodéru. Vpravo deflate délku ani vzdálenost po bajtech neukládá.</figcaption>
+        <div class="chart-scroll" tabindex="0" role="region" aria-labelledby="cap-tok">
+          <svg viewBox="0 0 680 150" aria-hidden="true">
+            <g font-size="14">
+              <text x="8" y="28">vlastní LZ77, shoda 3</text>
+              <rect class="cell" x="8" y="40" width="70" height="32"></rect>
+              <rect class="cell on" x="82" y="40" width="110" height="32"></rect>
+              <rect class="cell on" x="196" y="40" width="110" height="32"></rect>
+              <text x="22" y="61">1 bit</text>
+              <text x="96" y="61">vzdál. 8 b</text>
+              <text x="210" y="61">délka 8 b</text>
+              <text x="340" y="28">deflate</text>
+              <rect class="cell save" x="340" y="40" width="300" height="32"></rect>
+              <text x="352" y="61">Huffman nad literálem, vzdáleností a délkou</text>
+              <text x="8" y="110">okno 255</text>
+              <text x="340" y="110">okno 32 KiB, navíc malá hlavička bloku</text>
+              <text x="8" y="136">na knize 7,95 b/znak</text>
+              <text x="340" y="136">na knize 3,71 b/znak</text>
+            </g>
+          </svg>
+          <p>Rozdíl 7,95 proti 3,71 je v tomhle schématu vidět jako celek. Rozdělení na formát tokenu a na okno je v závěru: tytéž tokeny, zapsané entropicky, klesnou na 5,10.</p>
+        </div>
+      </figure>
+      <p>Raw deflate na knize má 182&nbsp;365&nbsp;B. Zlib 182&nbsp;371&nbsp;B. Těch šest bajtů je stálý obal, na knize 0,0001&nbsp;b/znak, na stu znacích už 0,48&nbsp;b/znak (115&nbsp;B proti 109&nbsp;B).</p>
+    </section>
+
+    <section id="krivky" class="prose">
+      <h2>Jak se křivky rozejdou</h2>
+      <p>Vodorovná osa je délka prefixu testu, logaritmicky. Svislá osa je b/znak a končí na 12, aby Huffman na začátku, 25,1&nbsp;b/znak při stu znacích a 15,4 při dvou stech, neroztáhl ostatní křivky do pásku u nuly. Tečkovaně je řád 0, čárkovaně řád 1. Obojí je mez: model se do nich nepočítá a nejde je rozbalit. Plné čáry jsou soubory.</p>
+      <ul class="legend">
+        <li><span class="swatch"></span> UTF-8</li>
+        <li><span class="swatch set"></span> abeceda, 6 bitů</li>
+        <li><span class="swatch morph"></span> morfologie</li>
+        <li><span class="swatch huff"></span> Huffman nad bajty</li>
+        <li><span class="swatch lz"></span> LZ77, okno 255</li>
+        <li><span class="swatch raw"></span> raw deflate</li>
+        <li><span class="swatch o0"></span> řád 0, mez</li>
+        <li><span class="swatch o1"></span> řád 1, mez</li>
+      </ul>
+      <figure>
+        <figcaption id="cap-kriz">Graf 1. Bity na znak proti délce prefixu. Osa 2 až 12. Huffman začíná až na 400 znacích, kde je 10,5.</figcaption>
+        <div class="chart-scroll" tabindex="0" role="region" aria-labelledby="cap-kriz">
+          <svg viewBox="0 0 760 420" aria-hidden="true">
+            <line class="axis" x1="64" y1="36" x2="64" y2="372"></line>
+            <line class="axis" x1="64" y1="372" x2="736" y2="372"></line>
+            <line class="axis" x1="64" y1="103.2" x2="736" y2="103.2"></line>
+            <line class="axis" x1="64" y1="170.4" x2="736" y2="170.4"></line>
+            <line class="axis" x1="64" y1="237.6" x2="736" y2="237.6"></line>
+            <line class="axis" x1="64" y1="304.8" x2="736" y2="304.8"></line>
+            <text x="28" y="40">12</text>
+            <text x="36" y="107">10</text>
+            <text x="40" y="174">8</text>
+            <text x="40" y="241">6</text>
+            <text x="40" y="308">4</text>
+            <text x="40" y="376">2</text>
+            <text x="52" y="398">100</text>
+            <text x="158" y="398">400</text>
+            <text x="268" y="398">1,6k</text>
+            <text x="382" y="398">6,4k</text>
+            <text x="494" y="398">26k</text>
+            <text x="600" y="398">100k</text>
+            <text x="688" y="398">kniha</text>
+            <polyline class="s-utf" points="64.0,127.4 120.3,134.1 176.5,138.8 232.8,140.5 289.1,139.5 345.4,139.3 401.6,139.9 457.9,138.7 514.2,138.6 736.0,138.1"></polyline>
+            <polyline class="s-lz" points="64.0,87.1 120.3,114.0 176.5,142.8 232.8,153.6 289.1,162.2 345.4,172.3 401.6,180.4 457.9,177.5 514.2,173.9 736.0,172.1"></polyline>
+            <polyline class="s-huff" points="176.5,87.7 232.8,172.4 289.1,210.9 345.4,230.2 401.6,240.2 457.9,244.9 514.2,247.7 736.0,248.7"></polyline>
+            <polyline class="s-set" points="64.0,224.2 120.3,228.2 176.5,230.9 232.8,233.2 289.1,233.9 345.4,234.5 401.6,234.3 457.9,234.5 514.2,234.7 736.0,234.4"></polyline>
+            <polyline class="s-morph" points="64.0,234.9 120.3,237.6 176.5,238.3 232.8,239.3 289.1,238.6 345.4,240.0 401.6,239.4 457.9,239.3 514.2,239.2 736.0,239.3"></polyline>
+            <polyline class="s-o0" points="64.0,273.6 120.3,272.0 176.5,274.3 232.8,276.3 289.1,275.3 345.4,275.8 401.6,275.9 457.9,275.5 514.2,275.7 736.0,275.3"></polyline>
+            <polyline class="s-o1" points="64.0,304.0 120.3,304.2 176.5,309.0 232.8,308.6 289.1,306.9 345.4,310.5 401.6,309.9 457.9,308.8 514.2,309.2 736.0,308.9"></polyline>
+            <polyline class="s-raw" points="64.0,146.2 120.3,181.2 176.5,220.1 232.8,246.0 289.1,263.6 345.4,276.5 401.6,287.3 457.9,295.2 514.2,301.5 736.0,314.6"></polyline>
+          </svg>
+          <p>UTF-8 drží kolem 9. Abeceda kolem 6 a morfologie je čára těsně pod ní, na tomhle měřítku skoro splývá. Řád 0 leží u 4,9 a řád 1 u 3,9 už od prvních stovek znaků. Deflate klesá od 8,7 a v tomhle grafu je na knize nejníž, na 3,71. Pod řád 1 se vejde až v pravé části grafu. Detail toho křížení je graf 2.</p>
+        </div>
+      </figure>
+
+      <figure>
+        <figcaption id="cap-zoom">Graf 2. Detail 3,55 až 4,25 b/znak, od 25&nbsp;600 znaků po knihu. Čárkovaně řád 1, plně raw deflate. Body 50, 60, 70, 80, 100 a 200 tisíc jsou v <code>order1.json</code>, na přehledové mřížce nejsou.</figcaption>
+        <div class="chart-scroll" tabindex="0" role="region" aria-labelledby="cap-zoom">
+          <svg viewBox="0 0 760 280" aria-hidden="true">
+            <line class="axis" x1="64" y1="28" x2="64" y2="250"></line>
+            <line class="axis" x1="64" y1="250" x2="736" y2="250"></line>
+            <line class="axis" x1="64" y1="234.1" x2="736" y2="234.1"></line>
+            <line class="axis" x1="64" y1="202.4" x2="736" y2="202.4"></line>
+            <line class="axis" x1="64" y1="170.7" x2="736" y2="170.7"></line>
+            <line class="axis" x1="64" y1="139.0" x2="736" y2="139.0"></line>
+            <line class="axis" x1="64" y1="107.3" x2="736" y2="107.3"></line>
+            <line class="axis" x1="64" y1="75.6" x2="736" y2="75.6"></line>
+            <line class="axis" x1="64" y1="43.9" x2="736" y2="43.9"></line>
+            <text x="24" y="47">4,2</text>
+            <text x="24" y="79">4,1</text>
+            <text x="24" y="111">4,0</text>
+            <text x="24" y="143">3,9</text>
+            <text x="24" y="175">3,8</text>
+            <text x="24" y="207">3,7</text>
+            <text x="24" y="239">3,6</text>
+            <text x="48" y="270">26k</text>
+            <text x="210" y="270">50k</text>
+            <text x="255" y="270">60</text>
+            <text x="296" y="270">70</text>
+            <text x="380" y="270">100k</text>
+            <text x="548" y="270">200k</text>
+            <text x="690" y="270">kniha</text>
+            <polyline class="s-o1" points="64.0,148.8 228.7,151.5 273.5,153.2 311.4,152.5 344.3,152.8 399.1,151.7 569.6,145.4 736.0,145.7"></polyline>
+            <polyline class="s-raw" points="64.0,76.5 228.7,135.5 273.5,145.8 311.4,156.3 344.3,167.2 399.1,177.1 569.6,189.1 736.0,199.5"></polyline>
+          </svg>
+          <p>Na 26 tisících je deflate ještě na 4,10 a mez na 3,87. Křivky se potkají mezi 60 a 70 tisíci. Dál deflate klesá k 3,71 a mez zůstává u 3,88. Dlouhé shody v téhle próze tedy bigram předběhnou, ale až na textu v řádu desítek tisíc znaků.</p>
+        </div>
+      </figure>
+
+      <figure>
+        <figcaption id="cap-kniha">Graf 3. Celá kniha, bity na znak. Šrafované sloupce jsou meze. Ostatní jsou soubory, které prošly roundtripem. Osa do 10.</figcaption>
+        <div class="chart-scroll" tabindex="0" role="region" aria-labelledby="cap-kniha">
+          <svg viewBox="0 0 700 320" aria-hidden="true">
+            <defs>
+              <pattern id="hatch" patternUnits="userSpaceOnUse" width="6" height="6" patternTransform="rotate(-45)">
+                <line x1="0" y1="0" x2="0" y2="6" stroke="currentColor" stroke-width="1.4"></line>
+              </pattern>
+            </defs>
+            <g font-size="14">
+              <text x="0" y="24">UTF-8 8,96</text><rect class="bar-utf" x="168" y="10" width="358" height="16"></rect>
+              <text x="0" y="56">LZ77 7,95</text><rect class="bar-lz" x="168" y="42" width="318" height="16"></rect>
+              <text x="0" y="88">abeceda 6,09</text><rect class="bar-set" x="168" y="74" width="244" height="16"></rect>
+              <text x="0" y="120">morf. 5,95</text><rect class="bar-morph" x="168" y="106" width="238" height="16"></rect>
+              <text x="0" y="152">Huffman 5,67</text><rect class="bar-huff" x="168" y="138" width="227" height="16"></rect>
+              <text x="0" y="184">řád 0, mez 4,88</text><rect class="bar-bound" x="168" y="170" width="195" height="16"></rect>
+              <text x="0" y="216">bigram soubor 3,95</text><rect class="bar-file" x="168" y="202" width="158" height="16"></rect>
+              <text x="0" y="248">řád 1, mez 3,88</text><rect class="bar-bound" x="168" y="234" width="155" height="16"></rect>
+              <text x="0" y="280">raw deflate 3,71</text><rect class="bar-raw" x="168" y="266" width="148" height="16"></rect>
+            </g>
+          </svg>
+          <p>Pořadí na knize: nejdřív abeceda, hned potom nerovné četnosti, potom sousední symbol. Tvaroslovný token je mezi abecedou a Huffmanem nad bajty. Deflate je nejkratší soubor v tomhle grafu. Volný bigram je o 0,17&nbsp;b/znak nad ním. Bigram zabalený i s modelem je na 3,95.</p>
+        </div>
+      </figure>
+
+      <div class="table-scroll" tabindex="0" role="region" aria-labelledby="cap-delky">
+        <table class="data lengths">
+          <caption id="cap-delky">Délky souborů v bajtech a bity na znak. Vybrané řádky mřížky. Zlib je vždy raw plus 6&nbsp;B.</caption>
+          <thead>
+            <tr>
+              <th scope="col">Znaků</th>
+              <th scope="col">UTF-8</th>
+              <th scope="col">Abeceda</th>
+              <th scope="col">Morfologie</th>
+              <th scope="col">Huffman</th>
+              <th scope="col">LZ77</th>
+              <th scope="col">Raw deflate</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">100</th>
+              <td>116 (9,28)</td>
+              <td>80 (6,40)</td>
+              <td>76 (6,08)</td>
+              <td>314 (25,12)</td>
+              <td>131 (10,48)</td>
+              <td>109 (8,72)</td>
+            </tr>
+            <tr>
+              <th scope="row">400</th>
+              <td>447 (8,94)</td>
+              <td>310 (6,20)</td>
+              <td>299 (5,98)</td>
+              <td>523 (10,46)</td>
+              <td>441 (8,82)</td>
+              <td>326 (6,52)</td>
+            </tr>
+            <tr>
+              <th scope="row">1&nbsp;600</th>
+              <td>1&nbsp;784 (8,92)</td>
+              <td>1&nbsp;222 (6,11)</td>
+              <td>1&nbsp;194 (5,97)</td>
+              <td>1&nbsp;359 (6,80)</td>
+              <td>1&nbsp;649 (8,25)</td>
+              <td>1&nbsp;045 (5,23)</td>
+            </tr>
+            <tr>
+              <th scope="row">6&nbsp;400</th>
+              <td>7&nbsp;126 (8,91)</td>
+              <td>4&nbsp;878 (6,10)</td>
+              <td>4&nbsp;756 (5,94)</td>
+              <td>4&nbsp;739 (5,92)</td>
+              <td>6&nbsp;161 (7,70)</td>
+              <td>3&nbsp;617 (4,52)</td>
+            </tr>
+            <tr>
+              <th scope="row">393&nbsp;335</th>
+              <td>440&nbsp;557 (8,96)</td>
+              <td>299&nbsp;637 (6,09)</td>
+              <td>292&nbsp;520 (5,95)</td>
+              <td>278&nbsp;726 (5,67)</td>
+              <td>390&nbsp;777 (7,95)</td>
+              <td>182&nbsp;365 (3,71)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note">Úplná mřížka včetně 200, 800, 3&nbsp;200, 12&nbsp;800 a 25&nbsp;600 znaků je v <a href="experiment/out/grid.csv"><code>experiment/out/grid.csv</code></a>.</p>
+
+      <div class="callout">
+        <p>Předem zapsané věty, jak dopadly.</p>
+        <p>Do 400 znaků je plochá abeceda kratší než raw deflate. Křivky se protínají u 480 znaků: abeceda 371&nbsp;B, raw 370&nbsp;B. Od té délky vede deflate pořád.</p>
+        <p>Morfologie na knize ušetří 2,38 procenta proti abecedě. Z toho je asi 92 procent gramatická slova.</p>
+        <p>Tip, že se deflate vyplatí až mezi 2 a 8&nbsp;KB, nevyšel. Předěl je u 480 znaků.</p>
+        <p>Malé LZ77 je na stu znacích delší než UTF-8 (131&nbsp;B proti 116&nbsp;B) a na knize pořád delší než deflate.</p>
+      </div>
+    </section>
+
+    <section id="soubor" class="prose">
+      <h2>Když se model veze ve zprávě</h2>
+      <p>Mez 3,88 platí, jen když dekodér češtinu z tréninku už zná a zpráva veze jen odkaz na model, nebo model nepočítáme vůbec. Jakmile se 918 dvojic má poslat spolu s textem, účet je jiný.</p>
+      <p>Range kodér v měření model veze. Každá nenulová dvojice jsou čtyři bajty: kontext, symbol a počet ve dvou bajtech. K tomu délky a únikové znaky. Dekodér přičítá Laplaceovu jedničku. Každý řádek tabulky prošel roundtripem, včetně celé knihy.</p>
+
+      <div class="table-scroll" tabindex="0" role="region" aria-labelledby="cap-ari">
+        <table class="data ari">
+          <caption id="cap-ari">Bigram jako soubor proti raw deflate. Na knize je náklad pod hlavičkou zpátky na mezi 3,88&nbsp;b/znak.</caption>
+          <thead>
+            <tr>
+              <th scope="col">Znaků</th>
+              <th scope="col">Bigram se modelem</th>
+              <th scope="col">Raw deflate</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">100</th>
+              <td>3&nbsp;737 B</td>
+              <td>109 B</td>
+            </tr>
+            <tr>
+              <th scope="row">400</th>
+              <td>3&nbsp;880 B</td>
+              <td>326 B</td>
+            </tr>
+            <tr>
+              <th scope="row">6&nbsp;400</th>
+              <td>6&nbsp;766 B (8,46)</td>
+              <td>3&nbsp;617 B (4,52)</td>
+            </tr>
+            <tr>
+              <th scope="row">25&nbsp;600</th>
+              <td>16&nbsp;067 B (5,02)</td>
+              <td>13&nbsp;111 B (4,10)</td>
+            </tr>
+            <tr>
+              <th scope="row">70&nbsp;000</th>
+              <td>37&nbsp;439 B (4,28)</td>
+              <td>33&nbsp;648 B (3,85)</td>
+            </tr>
+            <tr>
+              <th scope="row">393&nbsp;335</th>
+              <td>194&nbsp;403 B (3,95)</td>
+              <td>182&nbsp;365 B (3,71)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p>Na knize má soubor 194&nbsp;403&nbsp;B. Meze 3,879&nbsp;b/znak by odpovídalo asi 190&nbsp;716&nbsp;B. Rozdíl, kolem 3&nbsp;687&nbsp;B, je hlavička modelu a obal kodéru. Samotný kodér k mezi skoro nic nepřidává: náklad pod hlavičkou je zase 3,88&nbsp;b/znak.</p>
+      <p>Největší náskok volné meze proti deflate na mřížce je u 25&nbsp;600 znaků. Deflate tam má 4,097&nbsp;b/znak, mez 3,869. Rozdíl je asi 730&nbsp;B. Hlavička stojí kolem 3,7&nbsp;KB. Sedm set bajtů ji nezaplatí. Ani hutnější zápis 918 dvojic pod tisíc bajtů by na téhle mřížce nestačil.</p>
+      <div class="bitrow" aria-label="Náskok volného bigramu asi 730 bajtů proti hlavičce asi 3 700 bajtů">
+        <span class="save">náskok ≈ 730 B</span>
+        <span class="mark">hlavička ≈ 3,7 KB</span>
+      </div>
+      <p>Platí tedy dvě věty zároveň. Bigram, který dekodér už zná, je do 60 až 70 tisíc znaků těsnější než deflate na holé zprávě. Bigram, který si zpráva musí přivézt, je v téhle próze na všech změřených délkách delší než raw deflate.</p>
+      <p>Hrubý odhad modelu po 28 bitech na dvojici vychází na 3&nbsp;213&nbsp;B, tedy 0,07&nbsp;b/znak na knize. I ten by deflate na knize nechal ve vedení. Na krátké zprávě se neveze vůbec.</p>
+    </section>
+
+    <section id="plyne" class="prose">
+      <h2>Co z toho plyne</h2>
+      <p>Z téhle prózy je redundance skoro celá místní. Dlouhé opakování a tvarosloví, jak bylo postavené, jsou až na konci. Tabulka níže je pořadí úspor na 393&nbsp;335 znacích. Řádky označené jako mez nejsou soubor. Morfologie, řád 2 a obě LZ77 nejsou pokračování řádku nad nimi. Jsou to vedlejší měření na tomtéž textu.</p>
+
+      <div class="table-scroll" tabindex="0" role="region" aria-labelledby="cap-zebrik">
+        <table class="data ladder">
+          <caption id="cap-zebrik">Co kodér na celé knize ví a kolik bitů na znak z toho vyjde. Mez je křížová entropie zmrazeného modelu. Soubor prošel roundtripem.</caption>
+          <thead>
+            <tr>
+              <th scope="col">Co kodér ví</th>
+              <th scope="col">b/znak</th>
+              <th scope="col">Druh</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">UTF-8</th>
+              <td>8,96</td>
+              <td>soubor</td>
+            </tr>
+            <tr>
+              <th scope="row">64 symbolů, každý za 6 bitů</th>
+              <td>6,09</td>
+              <td>soubor</td>
+            </tr>
+            <tr>
+              <th scope="row">k tomu nerovné četnosti, řád 0</th>
+              <td>4,88</td>
+              <td>mez</td>
+            </tr>
+            <tr>
+              <th scope="row">k tomu předchozí symbol, řád 1</th>
+              <td>3,88</td>
+              <td>mez</td>
+            </tr>
+            <tr>
+              <th scope="row">raw deflate</th>
+              <td>3,71</td>
+              <td>soubor</td>
+            </tr>
+            <tr>
+              <th scope="row">morfologický token</th>
+              <td>5,95</td>
+              <td>soubor</td>
+            </tr>
+            <tr>
+              <th scope="row">čistý řád 2, add-1, bez ústupu</th>
+              <td>4,01</td>
+              <td>mez</td>
+            </tr>
+            <tr>
+              <th scope="row">LZ77, okno 255, tokeny po bajtech</th>
+              <td>7,95</td>
+              <td>soubor</td>
+            </tr>
+            <tr>
+              <th scope="row">tytéž tokeny, entropicky</th>
+              <td>5,10</td>
+              <td>soubor</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <figure>
+        <figcaption id="cap-zebrik-graf">Graf 4. Tytéž hodnoty jako sloupce, od nuly. Šikmé šrafy jsou mez řádu 0 a 1. Vodorovné šrafy s mosazným obrysem jsou mez řádu 2. Plná barva je soubor.</figcaption>
+        <div class="chart-scroll" tabindex="0" role="region" aria-labelledby="cap-zebrik-graf">
+          <svg viewBox="0 0 640 360" aria-hidden="true">
+            <defs>
+              <pattern id="hatch-h" patternUnits="userSpaceOnUse" width="6" height="6">
+                <line x1="0" y1="3" x2="6" y2="3" stroke="currentColor" stroke-width="1.4"></line>
+              </pattern>
+            </defs>
+            <g font-size="14">
+              <text x="4" y="28">UTF-8 8,96</text><rect class="bar-utf" x="210" y="14" width="358.4" height="16"></rect>
+              <text x="4" y="62">abeceda 6,09</text><rect class="bar-set" x="210" y="48" width="243.6" height="16"></rect>
+              <text x="4" y="96">řád 0, mez 4,88</text><rect class="bar-bound" x="210" y="82" width="195.2" height="16"></rect>
+              <text x="4" y="130">řád 1, mez 3,88</text><rect class="bar-bound" x="210" y="116" width="155.2" height="16"></rect>
+              <text x="4" y="164">raw deflate 3,71</text><rect class="bar-raw" x="210" y="150" width="148.4" height="16"></rect>
+              <text x="4" y="198">morfologie 5,95</text><rect class="bar-morph" x="210" y="184" width="238" height="16"></rect>
+              <text x="4" y="232">řád 2, mez 4,01</text><rect class="bar-o2" x="210" y="218" width="160.4" height="16"></rect>
+              <text x="4" y="266">LZ77 bajty 7,95</text><rect class="bar-lz" x="210" y="252" width="318" height="16"></rect>
+              <text x="4" y="300">LZ77 entropicky 5,10</text><rect class="bar-lze" x="210" y="286" width="204" height="16"></rect>
+            </g>
+          </svg>
+        </div>
+      </figure>
+
+      <p>První skok, skoro 3 bity, je abeceda. UTF-8 dává „ů“ a „ň“ dva bajty. Druhý skok, asi 1,2 bitu, je to, že „a“ a „ň“ nejsou stejně časté. Třetí, asi 1 bit, je soused: po „b“ jsou mezi písmeny a, i a y dohromady asi v 67 procentech, po mezeře je rozdělení ploché. Dohromady je kodér, který zná abecedu a jeden předchozí symbol, na 3,88. Deflate má 3,71. Na celé knize tedy dlouhé shody přidají 0,17 bitu na znak.</p>
+      <p>To platí, jen když dekodér model už má. Jakmile si ho zpráva veze, řád 1 prohraje na každé změřené délce: hlavička je kolem 3,7&nbsp;KB a největší náskok volného modelu je asi 730&nbsp;B. Deflate se model učí za běhu a hlavičku téhle velikosti neplatí. Volný bigram je těsnější do 60 až 70 tisíc znaků. Pak ho deflate předběhne a už nepustí.</p>
+
+      <p>Řád 2 z toho samého tréninku nepomohl. Vyšel 4,01, tedy hůř než řád 1, a stejně dopadl na celé mřížce v <a href="experiment/out/order2.json"><code>order2.json</code></a>. U 94 procent symbolů byl kontext viděný aspoň osmkrát, ale add-1 připočte 64 falešných počtů ke každému řádku, takže krátký kontext rozmaže. Druhý symbol tím není vyvrácený. Vyvrácený je čistý řád 2 bez ústupu na řád 1. Hlavička 22&nbsp;066&nbsp;B by se proti deflate stejně nezaplatila. Náskok volné meze byl nejvýš 469&nbsp;B, u 12&nbsp;800 znaků. Soubor řádu 2 se proto nestavěl. Pravidlo, kolik bitů smí hlavička stát, bylo zapsané před během.</p>
+
+      <details>
+        <summary>Řád 2 a ústup</summary>
+        <p>Řád 1 se ptá na jeden předchozí symbol z abecedy 64 znaků. Řád 2 se ptá na dva. Čistý model bez ústupu použije jen tu dvojici a nic staršího. Když ji trénink viděl málo, Laplaceova jednička na všech 64 následnících řádek rozmaže: ke skutečným počtům přibude 64 falešných. Ústup, v literatuře backoff, by v takovém řádku sáhl zpátky na pravděpodobnosti řádu 1. V předregistrovaném řádu 2 ten krok nebyl. Hotový PPMd ho má a délka je v části o jiných kodérech.</p>
+        <p>Počáteční kontext na testu jsou dvě mezery, symbol 38. Trojice se počítaly až od třetího symbolu tréninku. Nenulových trojic je 5&nbsp;192, nejvyšší počet jedné je 199. Odhad hlavičky je 34 bitů na nenulovou trojici, zaokrouhleno na bajty.</p>
+      </details>
+
+      <p>Morfologie v té podobě, kterou šlo změřit, je 0,14 bitu na znak, z 6,09 na 5,95. Z toho asi 92 procent jsou gramatická slova, jak je spočítáno výše. Koncovka vrátí v průměru asi 3,3 bitu, protože hlavička tokenu stojí skoro jako tři písmena. Tvarosloví v tomhle textu není to, co češtinu komprimuje.</p>
+      <p>Bajtové LZ77 s oknem 255 bylo špatné měřítko. Shoda délky 3 stála kolem 17 bitů. Když se tytéž tokeny zapíšou entropicky, soubor klesne na 5,10, tedy 250&nbsp;634&nbsp;B. Bajtové LZ77 zůstává na 390&nbsp;777&nbsp;B. Z mezery 7,95 na 3,71 je tedy 2,85 bitu formát tokenu a 1,39 bitu okno a výběr shod. Soubor 5,10 už v sobě má hlavičku 1&nbsp;534&nbsp;B, takže těch 2,85 je rozdíl dvou souborů. Samotné shody v okně 255 přidají nad Huffman bajtů (5,67) asi 0,6 bitu: náklad pod hlavičkou je 5,07. Shod je 49&nbsp;004 z 303&nbsp;794 tokenů.</p>
+      <p>Na každé změřené délce zůstává entropický soubor delší než raw deflate. Bez hlavičky by byl náklad těsnější ještě na 1&nbsp;600 znacích, 5,15 proti 5,23&nbsp;b/znak. Od 6&nbsp;400 už ne. Range kodér je na knize asi 23&nbsp;B nad entropií tokenů. Čísla jsou v <a href="experiment/out/lzent.json"><code>lzent.json</code></a>.</p>
+      <p>Ty dvě mezery, 0,17 a 1,39 bitu na znak, nejsou totéž. První je deflate proti volnému bigramu. Druhá je deflate proti entropicky zapsanému oknu 255. Deflate volný bigram předběhne o málo a malé okno o hodně.</p>
+
+      <div class="callout">
+        <p>Pro krátkou českou zprávu z toho plyne praktická věc. Vyplatí se malá abeceda a model sousedního symbolu, který obě strany sdílejí předem. Nevyplatí se posílat ten model ve zprávě, sbírat koncovky do tokenu s šestnáctibitovou hlavičkou, ani čekat na dlouhé opakování. To začne být vidět až v řádu desítek tisíc znaků, a i na celé knize je to ten zbytek 0,17 bitu.</p>
+      </div>
+    </section>
+
+    <section id="cizi" class="prose">
+      <h2>Jiné kodéry, stejný text</h2>
+      <p>Na stejném testu, v UTF-8 a bez natrénovaného českého slovníku, jdou hotové kodéry pod raw deflate. Nastavení bylo zapsané před během a po číslech se neměnilo. Každý soubor se rozbalil zpátky na původní bajty. Kontrolní raw deflate na knize je pořád 182&nbsp;365&nbsp;B.</p>
+
+      <div class="table-scroll" tabindex="0" role="region" aria-labelledby="cap-cizi">
+        <table class="data strong">
+          <caption id="cap-cizi">Bajty souboru. V posledním sloupci je v závorce počet bitů na znak. Nastavení je pod tabulkou.</caption>
+          <thead>
+            <tr>
+              <th scope="col">Kodér</th>
+              <th scope="col">100</th>
+              <th scope="col">400</th>
+              <th scope="col">1&nbsp;600</th>
+              <th scope="col">6&nbsp;400</th>
+              <th scope="col">Kniha</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">raw deflate</th>
+              <td>109</td>
+              <td>326</td>
+              <td>1&nbsp;045</td>
+              <td>3&nbsp;617</td>
+              <td>182&nbsp;365 (3,71)</td>
+            </tr>
+            <tr>
+              <th scope="row">brotli</th>
+              <td>106</td>
+              <td>326</td>
+              <td>990</td>
+              <td>3&nbsp;378</td>
+              <td>156&nbsp;458 (3,18)</td>
+            </tr>
+            <tr>
+              <th scope="row">zstd</th>
+              <td>110</td>
+              <td>341</td>
+              <td>1&nbsp;060</td>
+              <td>3&nbsp;551</td>
+              <td>159&nbsp;505 (3,24)</td>
+            </tr>
+            <tr>
+              <th scope="row">xz</th>
+              <td>172</td>
+              <td>424</td>
+              <td>1&nbsp;176</td>
+              <td>3&nbsp;668</td>
+              <td>157&nbsp;476 (3,20)</td>
+            </tr>
+            <tr>
+              <th scope="row">bzip2</th>
+              <td>138</td>
+              <td>347</td>
+              <td>1&nbsp;010</td>
+              <td>3&nbsp;273</td>
+              <td>140&nbsp;324 (2,85)</td>
+            </tr>
+            <tr>
+              <th scope="row">PPMd</th>
+              <td>217</td>
+              <td>412</td>
+              <td>1&nbsp;041</td>
+              <td>3&nbsp;143</td>
+              <td>128&nbsp;276 (2,61)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note">Řádky 25&nbsp;600 a 70&nbsp;000 jsou v <a href="experiment/out/strong.json"><code>experiment/out/strong.json</code></a>. Od 6&nbsp;400 znaků je archiv PPMd nejkratší. xz na 6&nbsp;400 ještě deflate nepředběhne (3&nbsp;668 proti 3&nbsp;617) a předběhne ho až na 25&nbsp;600.</p>
+
+      <figure>
+        <figcaption id="cap-cizi-graf">Graf 5. Celá kniha, bity na znak, od nuly. Stejné soubory jako sloupec Kniha.</figcaption>
+        <div class="chart-scroll" tabindex="0" role="region" aria-labelledby="cap-cizi-graf">
+          <svg viewBox="0 0 420 230" aria-hidden="true">
+            <g font-size="14">
+              <text x="4" y="28">raw deflate 3,71</text><rect class="bar-raw" x="168" y="14" width="148.4" height="16"></rect>
+              <text x="4" y="62">brotli 3,18</text><rect class="bar-br" x="168" y="48" width="127.2" height="16"></rect>
+              <text x="4" y="96">zstd 3,24</text><rect class="bar-lz" x="168" y="82" width="129.6" height="16"></rect>
+              <text x="4" y="130">xz 3,20</text><rect class="bar-xz" x="168" y="116" width="128" height="16"></rect>
+              <text x="4" y="164">bzip2 2,85</text><rect class="bar-bz" x="168" y="150" width="114" height="16"></rect>
+              <text x="4" y="198">PPMd 2,61</text><rect class="bar-ppm" x="168" y="184" width="104.4" height="16"></rect>
+            </g>
+          </svg>
+        </div>
+      </figure>
+
+      <p>Brotli je quality 11 a okno 24. Zstd je úroveň 19 a windowLog 20, bez kontrolního součtu. xz a bzip2 jsou 7-Zip <code>-mx=9</code>. PPMd je celý archiv 7z z příkazu <code>-m0=PPMd -mx=9</code>.</p>
+      <p>Na knize je pořadí PPMd, bzip2, brotli, xz, zstd, deflate. PPMd je o 54&nbsp;089&nbsp;B kratší než raw deflate, tedy o 1,10&nbsp;b/znak. Brotli je o 25&nbsp;907&nbsp;B kratší, tedy o 14 procent. Zstd a xz jsou mezi 3,20 a 3,24.</p>
+      <p>PPMd je prediktor s ústupem. 7-Zip ho vypsal jako <code>PPMD:o32:mem28</code>, tedy řád 32. Když je kontext řídký, sáhne na kratší. Model se učí za běhu a ve zprávě se neveze tabulka trojic. To je jiný výsledek než mez 4,01: ta byla čisté add-1 bez ústupu. Archiv 7z má proti proudu navíc 122&nbsp;B. Packed size je 128&nbsp;154&nbsp;B. V tabulce je archiv, protože to je soubor, který se posílá.</p>
+      <p>bzip2 řadí text podle toho, co následuje, a podobná pokračování tak skončí u sebe. Pak je kóduje Huffmanem. Na knize je druhý, 2,85&nbsp;b/znak. Okno shod v tom není.</p>
+      <p>Brotli, zstd a xz jsou pořád LZ77. Brotli má okno až 16&nbsp;MiB, literál podle posledních dvou bajtů a anglický statický slovník v dekodéru. Na téhle próze z něj slovník vítěze neudělá. Zstd kóduje délky a vzdálenosti entropickým kódem FSE a literály Huffmanem. xz je LZMA2; výpis 7-Zipu je <code>LZMA2:28 CRC32</code> na všech měřených délkách, proto je na 100 znacích 172&nbsp;B proti deflate 109&nbsp;B.</p>
+
+      <details>
+        <summary>PPMd a bzip2</summary>
+        <p>PPM, prediction by partial matching, drží počty pokračování za posledními symboly. Řád 32 znamená až 32 předchozích. Když se tak dlouhý kontext v textu ještě neviděl, kodér unikne na řád 31, a tak dál, až na řád 0. Pravděpodobnost se zapisuje aritmeticky. Dekodér si stejné počty staví z toho, co už rozbalil, takže se tabulka neposílá.</p>
+        <p>bzip2 text nejdřív přerovná Burrowsovou–Wheelerovou transformací. Stejná pokračování se octnou vedle sebe, posloupnost se pak kóduje po blocích. <code>-mx=9</code> je blok 900&nbsp;kB, tedy větší než celý test. Není to okno vzdáleností.</p>
+      </details>
+
+      <p>Na 100 a 400 znacích je archiv PPMd, xz, zstd i bzip2 delší než raw deflate. Brotli je na 100 znacích o 3&nbsp;B kratší a na 400 stejně dlouhý. Šestibitová abeceda na 100 znacích má pořád 80&nbsp;B. Dlouhý kontext se na krátké zprávě neuživí. Na knize ano: prediktor s ústupem je o bit na znak pod deflate, zatímco dlouhé shody uvnitř okna 32&nbsp;KiB přidaly proti volnému bigramu jen 0,17.</p>
+    </section>
+
+    <section class="prose">
+      <h2>Co z čísel neplyne</h2>
+      <p>Měření je jedna kniha. Předregistrovaný řád 2 ústup neměl. PPMd ústup má, je to ale jiný kodér a jiný řád, ne ta zmrazená tabulka. Pět hotových kodérů má po jednom nastavení a žádný nedostal český slovník. Čárkované, tečkované a šrafované čáry nejsou soubory. Fotky na začátku nejsou data.</p>
+    </section>
+  </main>
+
+  <footer class="wrap">
+    <p>Čísla souborů jsou z <a href="experiment/out/results.json"><code>experiment/out/results.json</code></a> a <a href="experiment/out/grid.csv"><code>grid.csv</code></a>. Meze řádu 0 a 1 jsou z <a href="experiment/out/order1.json"><code>order1.json</code></a>. Range kodér bigramu je v <a href="experiment/out/ari.json"><code>ari.json</code></a>. Řád 2 je v <a href="experiment/out/order2.json"><code>order2.json</code></a>, entropické tokeny v <a href="experiment/out/lzent.json"><code>lzent.json</code></a>. Brotli, zstd, xz, bzip2 a PPMd jsou v <a href="experiment/out/strong.json"><code>strong.json</code></a>. Postup a seznamy, které se po datech neměnily, jsou v <a href="JOURNAL.md"><code>JOURNAL.md</code></a> a shrnutí v <a href="REPORT.md"><code>REPORT.md</code></a>.</p>
+    <p>Podíly písmen po „b“ a po mezeře jsou spočítané z tréninkových kapitol v <code>experiment/data/chapters.json</code>, jen přes písmena. Text díla se na téhle stránce neotiskuje.</p>
+  </footer>
+</body>
+</html>

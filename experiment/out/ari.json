@@ -1,0 +1,61 @@
+{
+  "note": "Order-1 arithmetic coder over charset6 symbols. Model is the train bigram counts, shipped in the file. Laplace +1 at decode. First context is space. Roundtrip checked at every row.",
+  "rows": [
+    {
+      "n": 100,
+      "bytes": 3737,
+      "bpc": 298.96,
+      "deflateRaw": 109,
+      "deflateBpc": 8.72
+    },
+    {
+      "n": 400,
+      "bytes": 3880,
+      "bpc": 77.6,
+      "deflateRaw": 326,
+      "deflateBpc": 6.52
+    },
+    {
+      "n": 480,
+      "bytes": 3919,
+      "bpc": 65.31666666666666,
+      "deflateRaw": 370,
+      "deflateBpc": 6.166666666666667
+    },
+    {
+      "n": 1600,
+      "bytes": 4474,
+      "bpc": 22.37,
+      "deflateRaw": 1045,
+      "deflateBpc": 5.225
+    },
+    {
+      "n": 6400,
+      "bytes": 6766,
+      "bpc": 8.4575,
+      "deflateRaw": 3617,
+      "deflateBpc": 4.52125
+    },
+    {
+      "n": 25600,
+      "bytes": 16067,
+      "bpc": 5.0209375,
+      "deflateRaw": 13111,
+      "deflateBpc": 4.0971875
+    },
+    {
+      "n": 70000,
+      "bytes": 37439,
+      "bpc": 4.278742857142857,
+      "deflateRaw": 33648,
+      "deflateBpc": 3.845485714285714
+    },
+    {
+      "n": 393335,
+      "bytes": 194403,
+      "bpc": 3.953942568039966,
+      "deflateRaw": 182365,
+      "deflateBpc": 3.709102927529968
+    }
+  ]
+}

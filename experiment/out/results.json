@@ -1,0 +1,367 @@
+{
+  "trainChapters": [
+    "Úvod",
+    "I",
+    "II"
+  ],
+  "testChapters": [
+    "III",
+    "IV",
+    "V",
+    "VI",
+    "VII",
+    "VIII",
+    "IX",
+    "X",
+    "XI",
+    "XII",
+    "XIII",
+    "XIV",
+    "XV",
+    "XVI",
+    "XVII",
+    "XVIII"
+  ],
+  "trainChars": 27008,
+  "testChars": 393335,
+  "huffmanMaxLen": 14,
+  "huffmanSymbols": 78,
+  "grid": [
+    {
+      "n": 100,
+      "sizes": {
+        "utf8": 116,
+        "charset6": 80,
+        "morph": 76,
+        "huff": 314,
+        "lz77": 131,
+        "deflateRaw": 109,
+        "zlib": 115
+      },
+      "bpc": {
+        "utf8": 9.28,
+        "charset6": 6.4,
+        "morph": 6.08,
+        "huff": 25.12,
+        "lz77": 10.48,
+        "deflateRaw": 8.72,
+        "zlib": 9.2
+      },
+      "stats": {
+        "functionHits": 2,
+        "endingHits": 2,
+        "functionSaved": 26,
+        "endingSaved": 10,
+        "functionBits": 28,
+        "endingBits": 74,
+        "spellBits": 468
+      }
+    },
+    {
+      "n": 200,
+      "sizes": {
+        "utf8": 227,
+        "charset6": 157,
+        "morph": 150,
+        "huff": 385,
+        "lz77": 242,
+        "deflateRaw": 192,
+        "zlib": 198
+      },
+      "bpc": {
+        "utf8": 9.08,
+        "charset6": 6.28,
+        "morph": 6,
+        "huff": 15.4,
+        "lz77": 9.68,
+        "deflateRaw": 7.68,
+        "zlib": 7.92
+      },
+      "stats": {
+        "functionHits": 4,
+        "endingHits": 2,
+        "functionSaved": 46,
+        "endingSaved": 10,
+        "functionBits": 56,
+        "endingBits": 74,
+        "spellBits": 1038
+      }
+    },
+    {
+      "n": 400,
+      "sizes": {
+        "utf8": 447,
+        "charset6": 310,
+        "morph": 299,
+        "huff": 523,
+        "lz77": 441,
+        "deflateRaw": 326,
+        "zlib": 332
+      },
+      "bpc": {
+        "utf8": 8.94,
+        "charset6": 6.2,
+        "morph": 5.98,
+        "huff": 10.46,
+        "lz77": 8.82,
+        "deflateRaw": 6.52,
+        "zlib": 6.64
+      },
+      "stats": {
+        "functionHits": 9,
+        "endingHits": 2,
+        "functionSaved": 78,
+        "endingSaved": 10,
+        "functionBits": 126,
+        "endingBits": 74,
+        "spellBits": 2154
+      }
+    },
+    {
+      "n": 800,
+      "sizes": {
+        "utf8": 889,
+        "charset6": 613,
+        "morph": 595,
+        "huff": 794,
+        "lz77": 850,
+        "deflateRaw": 575,
+        "zlib": 581
+      },
+      "bpc": {
+        "utf8": 8.89,
+        "charset6": 6.13,
+        "morph": 5.95,
+        "huff": 7.94,
+        "lz77": 8.5,
+        "deflateRaw": 5.75,
+        "zlib": 5.81
+      },
+      "stats": {
+        "functionHits": 16,
+        "endingHits": 4,
+        "functionSaved": 130,
+        "endingSaved": 14,
+        "functionBits": 224,
+        "endingBits": 154,
+        "spellBits": 4350
+      }
+    },
+    {
+      "n": 1600,
+      "sizes": {
+        "utf8": 1784,
+        "charset6": 1222,
+        "morph": 1194,
+        "huff": 1359,
+        "lz77": 1649,
+        "deflateRaw": 1045,
+        "zlib": 1051
+      },
+      "bpc": {
+        "utf8": 8.92,
+        "charset6": 6.11,
+        "morph": 5.97,
+        "huff": 6.795,
+        "lz77": 8.245,
+        "deflateRaw": 5.225,
+        "zlib": 5.255
+      },
+      "stats": {
+        "functionHits": 24,
+        "endingHits": 12,
+        "functionSaved": 192,
+        "endingSaved": 30,
+        "functionBits": 336,
+        "endingBits": 534,
+        "spellBits": 8646
+      }
+    },
+    {
+      "n": 3200,
+      "sizes": {
+        "utf8": 3570,
+        "charset6": 2437,
+        "morph": 2372,
+        "huff": 2488,
+        "lz77": 3177,
+        "deflateRaw": 1937,
+        "zlib": 1943
+      },
+      "bpc": {
+        "utf8": 8.925,
+        "charset6": 6.0925,
+        "morph": 5.93,
+        "huff": 6.22,
+        "lz77": 7.9425,
+        "deflateRaw": 4.8425,
+        "zlib": 4.8575
+      },
+      "stats": {
+        "functionHits": 57,
+        "endingHits": 14,
+        "functionSaved": 486,
+        "endingSaved": 34,
+        "functionBits": 798,
+        "endingBits": 614,
+        "spellBits": 17532
+      }
+    },
+    {
+      "n": 6400,
+      "sizes": {
+        "utf8": 7126,
+        "charset6": 4878,
+        "morph": 4756,
+        "huff": 4739,
+        "lz77": 6161,
+        "deflateRaw": 3617,
+        "zlib": 3623
+      },
+      "bpc": {
+        "utf8": 8.9075,
+        "charset6": 6.0975,
+        "morph": 5.945,
+        "huff": 5.92375,
+        "lz77": 7.70125,
+        "deflateRaw": 4.52125,
+        "zlib": 4.52875
+      },
+      "stats": {
+        "functionHits": 106,
+        "endingHits": 29,
+        "functionSaved": 874,
+        "endingSaved": 100,
+        "functionBits": 1484,
+        "endingBits": 1262,
+        "spellBits": 35268
+      }
+    },
+    {
+      "n": 12800,
+      "sizes": {
+        "utf8": 14308,
+        "charset6": 9749,
+        "morph": 9520,
+        "huff": 9252,
+        "lz77": 12462,
+        "deflateRaw": 6855,
+        "zlib": 6861
+      },
+      "bpc": {
+        "utf8": 8.9425,
+        "charset6": 6.093125,
+        "morph": 5.95,
+        "huff": 5.7825,
+        "lz77": 7.78875,
+        "deflateRaw": 4.284375,
+        "zlib": 4.288125
+      },
+      "stats": {
+        "functionHits": 203,
+        "endingHits": 47,
+        "functionSaved": 1694,
+        "endingSaved": 142,
+        "functionBits": 2842,
+        "endingBits": 2108,
+        "spellBits": 71174
+      }
+    },
+    {
+      "n": 25600,
+      "sizes": {
+        "utf8": 28625,
+        "charset6": 19474,
+        "morph": 19052,
+        "huff": 18241,
+        "lz77": 25268,
+        "deflateRaw": 13111,
+        "zlib": 13117
+      },
+      "bpc": {
+        "utf8": 8.9453125,
+        "charset6": 6.085625,
+        "morph": 5.95375,
+        "huff": 5.7003125,
+        "lz77": 7.89625,
+        "deflateRaw": 4.0971875,
+        "zlib": 4.0990625
+      },
+      "stats": {
+        "functionHits": 382,
+        "endingHits": 97,
+        "functionSaved": 3082,
+        "endingSaved": 296,
+        "functionBits": 5348,
+        "endingBits": 4378,
+        "spellBits": 142652
+      }
+    },
+    {
+      "n": 393335,
+      "sizes": {
+        "utf8": 440557,
+        "charset6": 299637,
+        "morph": 292520,
+        "huff": 278726,
+        "lz77": 390777,
+        "deflateRaw": 182365,
+        "zlib": 182371
+      },
+      "bpc": {
+        "utf8": 8.960443387951745,
+        "charset6": 6.094286041160842,
+        "morph": 5.949534112143593,
+        "huff": 5.668979368731488,
+        "lz77": 7.94797310180889,
+        "deflateRaw": 3.709102927529968,
+        "zlib": 3.7092249609111825
+      },
+      "stats": {
+        "functionHits": 6357,
+        "endingHits": 1361,
+        "functionSaved": 52458,
+        "endingSaved": 4474,
+        "functionBits": 88998,
+        "endingBits": 60476,
+        "spellBits": 2190652
+      }
+    }
+  ],
+  "cross": {
+    "firstDeflateLeadsAt": 480,
+    "changes": [
+      {
+        "n": 40,
+        "lead": "charset6",
+        "charset6": 35,
+        "deflateRaw": 49
+      },
+      {
+        "n": 480,
+        "lead": "deflateRaw",
+        "charset6": 371,
+        "deflateRaw": 370
+      }
+    ]
+  },
+  "verdict": {
+    "p1": true,
+    "p2": true,
+    "p3": true,
+    "p4": false,
+    "p5": true,
+    "morphSaveRatio": 0.023752073342077247,
+    "fullBytes": {
+      "utf8": 440557,
+      "charset6": 299637,
+      "morph": 292520,
+      "huff": 278726,
+      "lz77": 390777,
+      "deflateRaw": 182365,
+      "zlib": 182371
+    },
+    "crossover": 480
+  },
+  "testHead": "Kdyby člověk zvyklý na hlučný život velikých měst\nputoval údolím, kde stojí osamělé stavení, v němž Proškovic rodina žila,\npomyslil by si: „Jak tu jen ti lidé mohou žít celý rok. Já bych tu nechtěl být,\nleda co růže kvetou. Bože, jakýchpak tu radostí!“ A přece tam bylo velice mnoho\nradostí v zimě v létě! Pod nízkou střechou přebývala spokojenost a láska,\nkterou jen okolnosti někdy zakalily, napřík"
+}
